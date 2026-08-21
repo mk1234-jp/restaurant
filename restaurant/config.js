@@ -9,7 +9,7 @@ const CONFIG = {
   SUPABASE_ANON_KEY: "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE",
 
   // Flutterwave → Settings → API Keys (PUBLIC key only, never the secret key)
-  FLUTTERWAVE_PUBLIC_KEY: "PASTE_YOUR_FLUTTERWAVE_PUBLIC_KEY_HERE",
+  FLUTTERWAVE_PUBLIC_KEY: "FLWPUBK_TEST-367f65d86aeb48c89874f8bc022a49eb-X",
 
   // WhatsApp alerts are sent via a Supabase Edge Function calling YCloud —
   // never call YCloud directly from this front-end file with a secret key.
