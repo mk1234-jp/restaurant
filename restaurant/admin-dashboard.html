@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Your Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <div class="admin-sidebar">
+    <h2>Your Restaurant</h2>
+    <a class="admin-tab active" data-tab="overview">Overview</a>
+    <a class="admin-tab" data-tab="reservations">Reservations</a>
+    <a class="admin-tab" data-tab="tablestatus">Live Table Status</a>
+    <a class="admin-tab" data-tab="tables">Restaurant Tables</a>
+    <a class="admin-tab" data-tab="menu">Menu Items</a>
+    <a class="admin-tab" data-tab="gallery">Gallery</a>
+    <a class="admin-tab" data-tab="images">Website Images</a>
+    <a class="admin-tab" data-tab="content">Website Text</a>
+    <a class="admin-tab" data-tab="hours">Business Hours</a>
+    <a class="admin-tab" data-tab="blocked">Blocked Dates</a>
+    <a class="admin-tab" data-tab="settings">Settings</a>
+  </div>
+
+  <div class="admin-main">
+    <div class="admin-panel active" id="panel-overview"></div>
+    <div class="admin-panel" id="panel-reservations"></div>
+    <div class="admin-panel" id="panel-tablestatus"></div>
+    <div class="admin-panel" id="panel-tables"></div>
+    <div class="admin-panel" id="panel-menu"></div>
+    <div class="admin-panel" id="panel-gallery"></div>
+    <div class="admin-panel" id="panel-images"></div>
+    <div class="admin-panel" id="panel-content"></div>
+    <div class="admin-panel" id="panel-hours"></div>
+    <div class="admin-panel" id="panel-blocked"></div>
+    <div class="admin-panel" id="panel-settings"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

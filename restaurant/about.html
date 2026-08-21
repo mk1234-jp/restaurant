@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Your Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="brand"><div class="brand-mark">Y</div><div class="brand-name">Your Restaurant<small>Kabwe, Zambia</small></div></div>
+    <div class="nav-links">
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" onclick="openMobileDrawer()"><span></span><span></span><span></span></button>
+    <a href="reserve.html" class="btn btn-primary">Reserve a table</a>
+  </div>
+</div>
+
+<section class="section" style="padding-top:64px; max-width:820px; margin:0 auto;">
+  <div class="kicker" style="text-align:center;">About us</div>
+  <h2 class="section-title" style="text-align:center;">Our story</h2>
+  <div style="border-radius:var(--radius); overflow:hidden; margin:30px 0; box-shadow:var(--shadow-pop); aspect-ratio:16/9;">
+    <img id="aboutHero" src="https://loremflickr.com/1000/560/restaurantinterior?lock=904" alt="Restaurant interior" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+  <p id="aboutText" style="font-size:16.5px; line-height:1.9; color:var(--muted); font-family:var(--font-display); font-weight:500;">
+    For years we've welcomed guests with honest cooking and genuine care — a kitchen that treats every table like it's the only one that matters tonight.
+  </p>
+</section>
+
+<div class="footer">
+  <div class="footer-inner"><div><div class="footer-brand">Your Restaurant</div><div class="footer-tag">Website and reservation system by Zola Innovations.</div></div></div>
+</div>
+
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="mobile-drawer-close" onclick="closeMobileDrawer()">✕ Close</button>
+  <a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="reserve.html" class="btn btn-primary">Reserve a table</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script>
+  (async function(){
+    const content = await loadSiteContent();
+    document.getElementById("aboutText").textContent = content.about_text;
+  })();
+</script>
+</body>
+</html>

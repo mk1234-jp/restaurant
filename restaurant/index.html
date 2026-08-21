@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Restaurant — Reserve Your Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">Y</div>
+      <div class="brand-name">Your Restaurant<small>Kabwe, Zambia</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" onclick="openMobileDrawer()"><span></span><span></span><span></span></button>
+    <a href="reserve.html" class="btn btn-primary">Reserve a table</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-bg" id="heroBg" style="background-image:url('https://loremflickr.com/1800/1100/restaurantinterior?lock=901')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Welcome</div>
+    <h1 class="hero-title" id="heroHeadline">A table, held for you</h1>
+    <p class="hero-sub" id="heroSubtext">Seasonal dishes, warm hospitality, and a room made for slow evenings.</p>
+    <div class="hero-ctas">
+      <a href="reserve.html" class="btn btn-gold">Reserve a table</a>
+      <a href="menu.html" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.35);color:white;">View menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div class="kicker">Signature dishes</div>
+    <h2 class="section-title">From the kitchen</h2>
+    <p class="section-desc">A few of the dishes our guests keep coming back for.</p>
+  </div>
+  <div id="menuRows"></div>
+</section>
+
+<section class="section section-dark">
+  <div class="atmosphere">
+    <div class="atmosphere-img-wrap">
+      <div class="atmosphere-img-main"><img id="aboutMainImg" src="https://loremflickr.com/700/900/restaurantatmosphere?lock=902" alt="Restaurant atmosphere"></div>
+      <div class="atmosphere-img-float"><img id="aboutFloatImg" src="https://loremflickr.com/500/400/plateddish?lock=903" alt="Plated dish"></div>
+    </div>
+    <div class="atmosphere-text">
+      <div class="kicker">Our story</div>
+      <h2 class="section-title" style="color:white;">An evening worth staying for</h2>
+      <p class="section-desc" id="aboutText">For years we've welcomed guests with honest cooking and genuine care — a kitchen that treats every table like it's the only one that matters tonight.</p>
+      <a href="reserve.html" class="btn btn-gold" style="margin-top:20px;">Reserve your table</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Your Restaurant</div>
+      <div class="footer-tag" id="footerNote">Website and reservation system by Zola Innovations.</div>
+    </div>
+    <div style="font-size:12px;color:#8A8070;">Kabwe, Zambia</div>
+  </div>
+</div>
+
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="mobile-drawer-close" onclick="closeMobileDrawer()">✕ Close</button>
+  <a href="menu.html">Menu</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="reserve.html" class="btn btn-primary">Reserve a table</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script>
+  (async function(){
+    const [content, menu, heroImg, aboutImgs] = await Promise.all([
+      loadSiteContent(), loadFeaturedMenu(), loadHeroImage(), loadAboutImages()
+    ]);
+    document.getElementById("heroHeadline").textContent = content.hero_headline;
+    document.getElementById("heroSubtext").textContent = content.hero_subtext;
+    document.getElementById("aboutText").textContent = content.about_text;
+    document.getElementById("footerNote").textContent = content.footer_note;
+    document.getElementById("heroBg").style.backgroundImage = `url('${heroImg}')`;
+    document.getElementById("aboutMainImg").src = aboutImgs.main;
+    document.getElementById("aboutFloatImg").src = aboutImgs.float;
+    document.getElementById("menuRows").innerHTML = menu.slice(0,4).map((m,i) => renderMenuRow(m,i)).join("");
+  })();
+</script>
+</body>
+</html>

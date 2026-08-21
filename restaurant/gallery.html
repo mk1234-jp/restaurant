@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Your Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="brand"><div class="brand-mark">Y</div><div class="brand-name">Your Restaurant<small>Kabwe, Zambia</small></div></div>
+    <div class="nav-links">
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" onclick="openMobileDrawer()"><span></span><span></span><span></span></button>
+    <a href="reserve.html" class="btn btn-primary">Reserve a table</a>
+  </div>
+</div>
+
+<section class="section" style="padding-top:64px;">
+  <div class="section-head">
+    <div class="kicker">Gallery</div>
+    <h2 class="section-title">A closer look</h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<div class="footer">
+  <div class="footer-inner"><div><div class="footer-brand">Your Restaurant</div><div class="footer-tag">Website and reservation system by Zola Innovations.</div></div></div>
+</div>
+
+<div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="mobile-drawer-close" onclick="closeMobileDrawer()">✕ Close</button>
+  <a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="reserve.html" class="btn btn-primary">Reserve a table</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script>
+  (async function(){
+    const gallery = await loadGallery();
+    document.getElementById("galleryGrid").innerHTML = gallery.map(renderGalleryItem).join("");
+  })();
+</script>
+</body>
+</html>
